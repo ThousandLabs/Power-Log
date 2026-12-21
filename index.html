@@ -314,6 +314,25 @@ body.locked .app,body.locked .bottomnav{display:none}
 .cam-side{width:110px;display:flex;justify-content:center}
 
 @media print{.sidebar,.bottomnav,.no-print,.toasts,.modal{display:none!important}body{background:#fff;color:#000}.card{box-shadow:none;break-inside:avoid}}
+
+/* ======================= REFONTE 1.37 : sobre et professionnel ======================= */
+:root{--bg:#f7f5f2;--surface:#ffffff;--surface2:#f3f0eb;--border:#e7e2db;--text:#1c1917;--muted:#6b645c;--radius:14px;--shadow:none}
+.card{box-shadow:none}
+.card h2{font-size:15px;font-weight:650;letter-spacing:-.005em}
+.hero{background:#7c2d12;color:#fff}
+[data-theme="dark"] .hero{background:#5a2310}
+.hero .big{font-weight:750;letter-spacing:-.03em}
+.page-head h1{font-size:24px;font-weight:700;letter-spacing:-.02em}
+.eyebrow{font-size:13px;font-weight:500;text-transform:none;letter-spacing:0}
+.section-title{font-size:13px;font-weight:600;text-transform:none;letter-spacing:0}
+.bn-btn{min-height:50px;justify-content:center}
+.bn-add{width:54px;height:54px;margin:-22px auto 4px;border-radius:50%;box-shadow:none;background:#c2410c;color:#fff}
+.more-sec{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:14px 4px 4px}
+.more-sec:first-child{padding-top:0}
+.more-row{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:12px 4px;border-top:1px solid var(--border);text-align:left;width:100%;color:var(--text);min-height:52px;justify-content:center}
+.more-row b{font-weight:600;font-size:15px}
+.more-row small{font-size:12.5px;color:var(--muted);font-weight:400}
+.more-row.active b{color:var(--primary)}
 </style>
 
 <style>/* Icônes au trait (remplacent les emojis à l'affichage) */.eic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-right:.4em;flex:none}.eic.solo{margin:0;width:1.2em;height:1.2em;vertical-align:middle}.eic-ok{color:#16a34a}.eic-ko{color:#dc2626}.eic-wa{color:#c98500}.eic-fire{color:#e8590c}.eic-wave{color:#1ba6e8}.eic-om{color:#ff7900}</style>
@@ -1764,25 +1783,25 @@ function applyTheme() {
 
 /* --- Navigation --- */
 const VIEWS = [
-  {id: 'home', e: '🏠', l: 'Accueil'},
-  {id: 'recharges', e: '⚡', l: 'Recharges & relevés'},
-  {id: 'journal', e: '📝', l: 'Journal du jour'},
-  {id: 'appareils', e: '🔌', l: 'Mes appareils'},
-  {id: 'tranches', e: '📶', l: 'Tranches & tarifs'},
+  {id: 'home', e: '🏠', l: 'Accueil', d: "Votre solde et vos jours restants"},
+  {id: 'recharges', e: '⚡', l: 'Recharges & relevés', d: "Vos recharges et vos relevés de solde"},
+  {id: 'journal', e: '📝', l: 'Journal du jour', d: "Ce que vous avez fait chaque jour"},
+  {id: 'appareils', e: '🔌', l: 'Mes appareils', d: "Qui consomme quoi dans la maison"},
+  {id: 'tranches', e: '📶', l: 'Tranches & tarifs', d: "Les prix du kWh selon la consommation"},
   {sep: 'Outils'},
-  {id: 'calcul', e: '🧮', l: 'Calculateur de recharge'},
-  {id: 'verif', e: '🧾', l: 'Vérifier un ticket'},
-  {id: 'detective', e: '🕵️', l: 'Mode détective'},
-  {id: 'veille', e: '🌙', l: 'Chasse à la veille'},
-  {id: 'achat', e: '🛒', l: "Simulateur d'achat"},
-  {id: 'partage', e: '👥', l: 'Partage de facture'},
-  {id: 'stats', e: '📈', l: 'Historique & graphiques'},
-  {id: 'semaine', e: '📆', l: 'Profil de la semaine'},
-  {id: 'rapport', e: '🧾', l: 'Rapport du mois'},
+  {id: 'calcul', e: '🧮', l: 'Calculateur de recharge', d: "Combien de kWh pour votre argent"},
+  {id: 'verif', e: '🧾', l: 'Vérifier un ticket', d: "Contrôler ce que le compteur a crédité"},
+  {id: 'detective', e: '🕵️', l: 'Mode détective', d: "Trouver l’appareil qui consomme trop"},
+  {id: 'veille', e: '🌙', l: 'Chasse à la veille', d: "Les appareils qui consomment éteints"},
+  {id: 'achat', e: '🛒', l: "Simulateur d'achat", d: "L’effet d’un nouvel appareil"},
+  {id: 'partage', e: '👥', l: 'Partage de facture', d: "Répartir entre plusieurs personnes"},
+  {id: 'stats', e: '📈', l: 'Historique & graphiques', d: "Vos courbes mois par mois"},
+  {id: 'semaine', e: '📆', l: 'Profil de la semaine', d: "Votre consommation jour par jour"},
+  {id: 'rapport', e: '🧾', l: 'Rapport du mois', d: "Un résumé du mois à envoyer"},
   {sep: 'Aide'},
-  {id: 'guide', e: '📘', l: "Guide d'utilisation"},
-  {id: 'lexique', e: '📖', l: 'Lexique'},
-  {id: 'reglages', e: '⚙️', l: 'Réglages'}
+  {id: 'guide', e: '📘', l: "Guide d'utilisation", d: "Comprendre votre électricité, pas à pas"},
+  {id: 'lexique', e: '📖', l: 'Lexique', d: "Les mots de l’électricité expliqués"},
+  {id: 'reglages', e: '⚙️', l: 'Réglages', d: "Langue, tarifs, thème, sauvegarde"}
 ];
 const state = {view: 'home', appSort: 'kwh', statsYM: curYM(), shareYM: curYM(), calc: {amount: 5000, when: 'now'}, det: {step: 0}};
 function buildNav() {
@@ -1966,25 +1985,25 @@ views.home = () => {
     <div class="big">${S.solde != null ? K(S.solde, 1) : '—'}</div>
     <div class="sub">${S.solde != null ? t('≈ {f} de crédit · {src}', {f: F(S.solde * S.price), src: S.avgSource === 'real' ? t('calculé avec votre vraie consommation') : t('estimé avec vos appareils')}) : t('Notez le solde affiché sur votre compteur pour commencer.')}</div>
     <div class="hero-row">
-      <span>⏳ ${S.daysLeft != null ? t('{d} jours restants', {d: nf(S.daysLeft, S.daysLeft < 3 ? 1 : 0)}) : t('Jours restants : —')}</span>
-      <span>🔥 ${S.avg > 0 ? t('{k}/jour', {k: K(S.avg)}) + ' = ' + F(S.avg * S.price) : t('Conso : —')}</span>
-      <span>📶 ${t('Tranche {n}', {n: S.room.i + 1})} · ${nf(S.price, 2)} F/kWh</span>
+      <span>${S.daysLeft != null ? t('{d} jours restants', {d: nf(S.daysLeft, S.daysLeft < 3 ? 1 : 0)}) : t('Jours restants : —')}</span>
+      <span>${S.avg > 0 ? t('{k}/jour', {k: K(S.avg)}) + ' = ' + F(S.avg * S.price) : t('Conso : —')}</span>
+      <span>${t('Tranche {n}', {n: S.room.i + 1})} · ${nf(S.price, 2)} F/kWh</span>
     </div>
     <div class="hero-foot flex wrap" style="gap:8px">
-      <button class="btn btn-sm" style="background:#fff;color:#9a3412;border:0" data-action="add-reading">✍️ ${t('Noter mon solde')}</button>
-      <button class="btn btn-sm" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.35)" data-action="add-recharge">⚡ ${t("J'ai rechargé")}</button>
+      <button class="btn btn-sm" style="background:#fff;color:#9a3412;border:0" data-action="add-reading">${t('Noter mon solde')}</button>
+      <button class="btn btn-sm" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.35)" data-action="add-recharge">${t("J'ai rechargé")}</button>
       ${S.soldeAt ? `<span class="hint" style="margin-left:auto">${t('Dernier point : {d}', {d: fmtDT(dtstr(new Date(S.soldeAt)))})}</span>` : ''}
     </div></div>`;
   // Démarrage
   if (!hasRead || !apps.length) {
-    h += `<div class="card mt"><h2>🚀 ${t('Bien démarrer en 3 étapes')}</h2><div class="steps mt">
+    h += `<div class="card mt"><h2>${t('Bien démarrer en 3 étapes')}</h2><div class="steps mt">
       <div class="step"><span class="n">${apps.length ? '✓' : 1}</span><span>${t('<b>Ajoutez vos appareils</b> (ou décrivez-les en une phrase) pour savoir qui consomme quoi.')} <button class="link-btn" data-action="go" data-id="appareils">${t('Mes appareils')}</button></span></div>
       <div class="step"><span class="n">${hasRead ? '✓' : 2}</span><span>${t('<b>Notez le solde</b> affiché sur votre compteur, puis refaites-le tous les 1 à 3 jours.')} <button class="link-btn" data-action="add-reading">${t('Noter mon solde')}</button></span></div>
       <div class="step"><span class="n">3</span><span>${t('À chaque recharge, notez <b>le montant, les kWh reçus et le solde AVANT recharge</b>. L\'appli calcule tout le reste.')}</span></div>
     </div></div>`;
   }
   h += adviceCard(S);
-  if (S.fc && S.fc.days.length && S.prof.usable) h += `<div class="card mt"><div class="card-head"><div><h2>🔮 ${t('Les prochains jours')}</h2><p class="hint mt-s">${S.prof.reliable ? t('D\'après votre profil de la semaine') : t('Profil de la semaine en construction')}</p></div><button class="btn btn-sm" data-action="go" data-id="semaine">${t('Détails')}</button></div><div class="list mt">${S.fc.days.slice(1, 4).map(d => `<div class="li"><div class="li-ic">${d.special ? '🏷️' : '📅'}</div><div class="g"><b>${esc(dayName(d.day))}</b><small>≈ ${K(d.use)} · ${F(d.use * S.price)}</small></div><b class="${d.left <= 0 ? 'neg' : ''}">${d.left <= 0 ? t('épuisé') : K(d.left, 1)}</b></div>`).join('')}</div><div class="flex wrap mt-s" style="gap:8px"><button class="btn btn-sm" data-action="add-journal">📝 ${t('Noter ma journée')}</button></div></div>`;
+  if (S.fc && S.fc.days.length && S.prof.usable) h += `<div class="card mt"><div class="card-head"><div><h2>${t('Les prochains jours')}</h2><p class="hint mt-s">${S.prof.reliable ? t('D\'après votre profil de la semaine') : t('Profil de la semaine en construction')}</p></div><button class="btn btn-sm" data-action="go" data-id="semaine">${t('Détails')}</button></div><div class="list mt">${S.fc.days.slice(1, 4).map(d => `<div class="li"><div class="li-ic">${d.special ? '🏷️' : '📅'}</div><div class="g"><b>${esc(dayName(d.day))}</b><small>≈ ${K(d.use)} · ${F(d.use * S.price)}</small></div><b class="${d.left <= 0 ? 'neg' : ''}">${d.left <= 0 ? t('épuisé') : K(d.left, 1)}</b></div>`).join('')}</div><div class="flex wrap mt-s" style="gap:8px"><button class="btn btn-sm" data-action="add-journal">📝 ${t('Noter ma journée')}</button></div></div>`;
   if (rem.length) h += `<div class="section"><div class="section-title">${t('Rappels & conseils')}</div><div class="alerts">${rem.map(r => alertBox(r.cls, r.ic, r.html, `<button class="icon-btn" style="width:28px;height:28px" data-action="dismiss" data-id="${r.key}" aria-label="${esc(t('Masquer'))}">${icon('x', 14)}</button>`)).join('')}</div></div>`;
   // Chiffres du mois
   const bud = S.m.budget > 0 ? clamp(S.spent / S.m.budget, 0, 1.5) : 0;
@@ -1995,7 +2014,7 @@ views.home = () => {
     <div class="card stat"><div class="k">${t('Budget du mois')}</div>${S.m.budget > 0 ? `<div class="v ${bud > 1 ? 'neg' : ''}">${F(S.spent)} / ${F(S.m.budget)}</div><div class="progress mt-s"><i style="width:${Math.min(100, bud * 100)}%;background:${bud > 1 ? 'var(--red)' : bud > .8 ? 'var(--amber)' : 'var(--green)'}"></i></div>` : `<div class="v">—</div><div class="s"><button class="link-btn" style="font-size:12px" data-action="edit-meter" data-id="${S.m.id}">${t('Fixer un budget')}</button></div>`}</div>
   </div></div>`;
   // Jauge des tranches
-  h += `<div class="card mt"><div class="card-head"><div><h2>📶 ${t('Où j\'en suis dans les tranches')}</h2><p class="hint mt-s">${t('Les tranches comptent les kWh ACHETÉS depuis le 1er du mois.')}</p></div><button class="btn btn-sm" data-action="go" data-id="tranches">${t('Comprendre')}</button></div>${trancheGauge(P, S.bought)}</div>`;
+  h += `<div class="card mt"><div class="card-head"><div><h2>${t('Où j\'en suis dans les tranches')}</h2><p class="hint mt-s">${t('Les tranches comptent les kWh ACHETÉS depuis le 1er du mois.')}</p></div><button class="btn btn-sm" data-action="go" data-id="tranches">${t('Comprendre')}</button></div>${trancheGauge(P, S.bought)}</div>`;
   // Graphique 14 jours
   const days = [...Array(14)].map((_, i) => { const d = dstr(new Date(Date.now() - (13 - i) * DAY)); return d; });
   const anyDaily = days.some(d => S.C.daily[d] > 0);
@@ -2683,7 +2702,7 @@ function meterForm(m = {}) {
    ========================================================================= */
 const actions = {
   go: id => go(id),
-  more: () => openModal(t('Toutes les sections'), `<div class="more-grid">${VIEWS.filter(v => !v.sep).map(v => `<button class="nav-btn ${state.view === v.id ? 'active' : ''}" data-action="go" data-id="${v.id}"><span class="emo">${v.e}</span><span>${t(v.l)}</span></button>`).join('')}</div>`),
+  more: () => { let sec = t('Mon suivi'), html = `<div class="more-sec">${sec}</div>`; VIEWS.forEach(v => { if (v.sep) { html += `<div class="more-sec">${t(v.sep)}</div>`; return; } html += `<button class="more-row ${state.view === v.id ? 'active' : ''}" data-action="go" data-id="${v.id}"><b>${t(v.l)}</b><small>${t(v.d || '')}</small></button>`; }); openModal(t('Toutes les sections'), `<div>${html}</div>`); },
   quick: () => openModal(t('Ajouter'), `<div class="stack"><button class="btn btn-primary btn-block" data-action="add-recharge">⚡ ${t("J'ai rechargé")}</button><button class="btn btn-block" data-action="add-reading">✍️ ${t('Noter mon solde')}</button><button class="btn btn-block" data-action="add-journal">📝 ${t('Noter ma journée')}</button><button class="btn btn-block" data-action="add-app">🔌 ${t('Ajouter un appareil')}</button><button class="btn btn-block" data-action="text-import">📝 ${t('Décrire mes appareils en texte')}</button><button class="btn btn-block" data-action="go" data-id="calcul">🧮 ${t('Calculer une recharge')}</button></div>`),
   'close-modal': closeModal,
   dismiss: id => { D.settings.dismissed[id] = today(); save(); render(); },
@@ -3030,7 +3049,8 @@ fr: [
 ['❓ Questions fréquentes', `<ul><li><b>Les chiffres sont-ils officiels ?</b> La grille par défaut est celle publiée par la CRSE. Les consommations d'appareils sont des estimations ; vos relevés donnent la vérité.</li>
 <li><b>Faut-il Internet ?</b> Non. Une fois installée, l'appli fonctionne hors ligne.</li>
 <li><b>Mon solde a augmenté sans recharge ?</b> Une recharge a été oubliée ou un chiffre mal saisi : vérifiez l'historique.</li>
-<li><b>Plusieurs petites recharges, c'est moins cher ?</b> Non : c'est le total acheté dans le mois qui décide du prix. Par contre, le moment (avant ou après le 1er) compte beaucoup.</li></ul>`]
+<li><b>Plusieurs petites recharges, c'est moins cher ?</b> Non : c'est le total acheté dans le mois qui décide du prix. Par contre, le moment (avant ou après le 1er) compte beaucoup.</li></ul>`],
+['Où trouver les outils ?', `<p>La barre du bas contient l'essentiel : <b>Accueil</b>, <b>Recharges</b>, le bouton <b>+</b> pour noter un solde ou une recharge, et <b>Appareils</b>. Tous les autres outils (calculateur, détective, chasse à la veille, rapport du mois…) sont dans <b>Plus</b>, rangés par thème avec une courte description.</p>`],
 ],
 en: [
 ['🚀 Get started in 5 minutes', `<ol><li><b>Pick your meter</b> at the top (📍) and name your place (Home, Shop…). The default tariff is "Domestic low power", used by most homes.</li>
@@ -3058,7 +3078,8 @@ en: [
 ['📆 Weekly profile and forecast', `<p>Log your balance every day at the same time for 2 to 3 weeks: the app shows the average usage of each day of the week and forecasts your credit day by day. Once each day has at least 2 readings (5 days out of 7), the home screen's days left and top-up advice use it.</p>`],
 ['🧾 Monthly report', `<p>kWh bought, money spent, average price, usage, heaviest days, hungriest appliance, special days, power cuts, budget and comparison with last month. Share on WhatsApp, copy, or save as PDF.</p>`],
 ['📲 Install the app', installHelp],
-['🔑 Activation', `<p>Each phone has a <b>device code</b> (e.g. PL-7KQ2-M9XA). Send it on WhatsApp to ${CONTACT_FMT} to receive your activation code, or scan the seller's QR code.</p><p><b>Free trial:</b> on the activation screen, tap "Start the free trial" to use the app for 72 hours without a code (once per phone). Afterwards an activation code is required; your data is kept.</p>`]
+['🔑 Activation', `<p>Each phone has a <b>device code</b> (e.g. PL-7KQ2-M9XA). Send it on WhatsApp to ${CONTACT_FMT} to receive your activation code, or scan the seller's QR code.</p><p><b>Free trial:</b> on the activation screen, tap "Start the free trial" to use the app for 72 hours without a code (once per phone). Afterwards an activation code is required; your data is kept.</p>`],
+['Where are the tools?', `<p>The bottom bar holds the essentials: <b>Home</b>, <b>Top-ups</b>, the <b>+</b> button to note a balance or a top-up, and <b>Appliances</b>. All other tools (calculator, detective, standby hunt, monthly report…) are under <b>More</b>, grouped by theme with a short description.</p>`],
 ],
 wo: [
 ['🚀 Tàmbali ci 5 simili', `<ol><li><b>Tànnal sa kontöör</b> ci kaw (📍), def ko tur (Kër, Bitik…).</li>
@@ -3144,6 +3165,24 @@ wo: [
    ========================================================================= */
 const I18N = {
 "en": {
+"Mon suivi": "My tracking",
+"Votre solde et vos jours restants": "Your balance and remaining days",
+"Vos recharges et vos relevés de solde": "Your top-ups and balance readings",
+"Ce que vous avez fait chaque jour": "What you did each day",
+"Qui consomme quoi dans la maison": "Who uses what at home",
+"Les prix du kWh selon la consommation": "kWh prices by consumption",
+"Combien de kWh pour votre argent": "How many kWh for your money",
+"Contrôler ce que le compteur a crédité": "Check what the meter credited",
+"Trouver l’appareil qui consomme trop": "Find the appliance that uses too much",
+"Les appareils qui consomment éteints": "Appliances that use power when off",
+"L’effet d’un nouvel appareil": "The effect of a new appliance",
+"Répartir entre plusieurs personnes": "Split between several people",
+"Vos courbes mois par mois": "Your curves, month by month",
+"Votre consommation jour par jour": "Your usage, day by day",
+"Un résumé du mois à envoyer": "A monthly summary to send",
+"Comprendre votre électricité, pas à pas": "Understand your electricity, step by step",
+"Les mots de l’électricité expliqués": "Electricity terms explained",
+"Langue, tarifs, thème, sauvegarde": "Language, tariffs, theme, backup",
 "Mémoire du navigateur pleine (elle est partagée avec les autres applis Thousand Labs) : cette modification n'est pas enregistrée. Exportez une sauvegarde, puis libérez de la place.": "Browser storage is full (it is shared with the other Thousand Labs apps): this change was not saved. Export a backup, then free up some space.",
 "Sauvegarde impossible : stockage du navigateur bloqué (navigation privée ?).": "Cannot save: browser storage is blocked (private browsing?).",
 "Copies automatiques": "Automatic copies",
