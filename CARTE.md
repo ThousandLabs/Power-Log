@@ -21,7 +21,7 @@ Site : https://thousandlabs.github.io/Power-Log/ — Dépôt : https://github.co
 | Licence, essai gratuit 72 h | section « LICENCE », `renderLock` |
 | Tous les clics | `const actions` |
 | Mode hors ligne, version du cache | `sw.js` › `CACHE` |
-| Brochure | `Power-Log-presentation.pdf` |
+| Brochure | `outils/brochure/brochure.html` (captures à côté), imprimée en PDF A4 vers `Power-Log-presentation.pdf` |
 
 ## À chaque changement visible
 
