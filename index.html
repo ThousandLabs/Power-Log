@@ -1120,13 +1120,13 @@ async function checkSig(sig) {
 function storeSig(c) { const lic = getLic(); lic.sig = c; lic.at = Date.now(); delete lic.xfer; try { localStorage.setItem(LIC_KEY, JSON.stringify(lic)); } catch (e) {} LIC_OK = true; }
 function unlockApp() { document.body.classList.remove('locked'); $('#lock').innerHTML = ''; buildNav(); render(); toast(t('{app} est activé. Bienvenue !', {app: APP})); }
 
-/* ---------- ESSAI GRATUIT 48 H ----------
-   • Bouton « Commencer l'essai gratuit » sur l'écran d'activation : 48 h d'accès
+/* ---------- ESSAI GRATUIT 72 H ----------
+   • Bouton « Commencer l'essai gratuit » sur l'écran d'activation : 72 h d'accès
      complet, une seule fois par appareil (début stocké avec la licence).
    • « Tout effacer » ne remet pas l'essai à zéro.
    • Horloge du téléphone reculée de plus de 10 min → essai considéré terminé.
    • À la fin, l'appli se verrouille et demande un code ; les données sont conservées. */
-const TRIAL_MS = 48 * 3600 * 1000;
+const TRIAL_MS = 72 * 3600 * 1000;
 let trialTimer = null;
 function trialInfo() {
   const lic = getLic(), start = +lic.trial || 0;
@@ -1173,7 +1173,7 @@ function enterTrial(first) {
   trialTouch();
   document.body.classList.remove('locked'); $('#lock').innerHTML = ''; buildNav(); render();
   if (!trialTimer) trialTimer = setInterval(trialTick, 30000);
-  if (first) toast(t('Essai gratuit activé : 48 h pour tout découvrir !'));
+  if (first) toast(t('Essai gratuit activé : 72 h pour tout découvrir !'));
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && trialTimer) trialTick(); });
 const waLink = text => `https://wa.me/${CONTACT}?text=${encodeURIComponent(ICO.strip(text))}`;
@@ -1289,18 +1289,18 @@ function tlwHTML(c){return '<div class="tlw" style="--tlw:'+c.accent+'"><div cla
 function renderLock(err = '') {
   const lic = getLic(), ti = trialInfo();
   document.body.classList.add('locked');
-  if (!ti.started && !LIC_OK && !TLW_FULL) { $('#lock').innerHTML = tlwHTML({accent:'#c2410c',icon:'icon-192.png?v=tl3',name:APP,by:t('par') + ' ' + TEAM,top:'<div class="lang-row">' + Object.keys(LANGS).map(k => `<button class="chip ${lang() === k ? 'on' : ''}" data-action="lock-lang" data-id="${k}">${k.toUpperCase()}</button>`).join('') + '</div>',l1:t('Comprenez votre électricité.'),l2:t('Payez moins.'),sub:t('Le carnet de bord de votre compteur Woyofal, simple et 100 % hors ligne.'),prev:'<div class="tlw-ph"><span>' + t('Compteur maison') + '</span><span>' + t('Exemple') + '</span></div><div class="tlw-big">' + t('≈ 9 jours restants') + '</div><div class="tlw-row"><span><b>' + t('Crédit restant') + '</b><div class="tlw-bar"><i style="width:38%"></i></div></span><b>46 kWh</b></div><div class="tlw-row"><span><b>' + t('Clim du salon') + '</b><div class="tlw-bar"><i style="width:64%"></i></div></span><b>' + t('64 % de la conso') + '</b></div><div class="tlw-tip">' + t('Conseil : attendez le 1er du mois pour recharger.') + '</div>',feats:[[ '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.5 18a10 10 0 1 1 17 0"/></svg>', t('Tranches Senelec expliquées'), t('Le vrai prix de votre prochain kWh')],['<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0V7ZM12 17v5"/></svg>', t('Qui consomme quoi ?'), t('Le coût de chaque appareil, par jour et par mois')],['<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>', t('Conseil de recharge'), t('Quand recharger, et combien')]],cta:t('Essayer gratuitement 48 h'),start:'trial-start',price:t('Puis 5 000 F, une seule fois'),have:t('J’ai déjà un code'),full:'lock-full'}); return; }
+  if (!ti.started && !LIC_OK && !TLW_FULL) { $('#lock').innerHTML = tlwHTML({accent:'#c2410c',icon:'icon-192.png?v=tl3',name:APP,by:t('par') + ' ' + TEAM,top:'<div class="lang-row">' + Object.keys(LANGS).map(k => `<button class="chip ${lang() === k ? 'on' : ''}" data-action="lock-lang" data-id="${k}">${k.toUpperCase()}</button>`).join('') + '</div>',l1:t('Comprenez votre électricité.'),l2:t('Payez moins.'),sub:t('Le carnet de bord de votre compteur Woyofal, simple et 100 % hors ligne.'),prev:'<div class="tlw-ph"><span>' + t('Compteur maison') + '</span><span>' + t('Exemple') + '</span></div><div class="tlw-big">' + t('≈ 9 jours restants') + '</div><div class="tlw-row"><span><b>' + t('Crédit restant') + '</b><div class="tlw-bar"><i style="width:38%"></i></div></span><b>46 kWh</b></div><div class="tlw-row"><span><b>' + t('Clim du salon') + '</b><div class="tlw-bar"><i style="width:64%"></i></div></span><b>' + t('64 % de la conso') + '</b></div><div class="tlw-tip">' + t('Conseil : attendez le 1er du mois pour recharger.') + '</div>',feats:[[ '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.5 18a10 10 0 1 1 17 0"/></svg>', t('Tranches Senelec expliquées'), t('Le vrai prix de votre prochain kWh')],['<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0V7ZM12 17v5"/></svg>', t('Qui consomme quoi ?'), t('Le coût de chaque appareil, par jour et par mois')],['<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>', t('Conseil de recharge'), t('Quand recharger, et combien')]],cta:t('Essayer gratuitement 72 h'),start:'trial-start',price:t('Puis 5 000 F, une seule fois'),have:t('J’ai déjà un code'),full:'lock-full'}); return; }
   const trialHtml = ti.active
     ? `<div class="alert alert-amber"><span class="a-ic">🎁</span><span>${t('Essai gratuit en cours : il reste <b>{d}</b>.', {d: fmtLeft(ti.left)})}</span></div><button type="button" class="btn btn-block" data-action="trial-back">${t("← Continuer l'essai gratuit")}</button>`
     : ti.started
       ? ''
-      : `<div class="trial-box"><b>🎁 ${t('Essayez gratuitement pendant 48 h')}</b><span class="hint">${t("Accès complet, sans paiement ni engagement. Ensuite, un code d'activation sera demandé ; vos données seront conservées.")}</span><button type="button" class="btn btn-primary btn-block" data-action="trial-start">${t("Commencer l'essai gratuit")}</button></div>`;
+      : `<div class="trial-box"><b>🎁 ${t('Essayez gratuitement pendant 72 h')}</b><span class="hint">${t("Accès complet, sans paiement ni engagement. Ensuite, un code d'activation sera demandé ; vos données seront conservées.")}</span><button type="button" class="btn btn-primary btn-block" data-action="trial-start">${t("Commencer l'essai gratuit")}</button></div>`;
   const xfHtml = lic.xfer ? `<div class="trial-box"><b>🔁 ${t('Licence transférée le {d}', {d: TLX.date(lic.xfer)})}</b><span class="hint">${t('Ce téléphone n\'est plus activé. Envoyez ce message à {team} pour recevoir le code de votre nouveau téléphone, en ajoutant à la fin le code du nouveau téléphone (affiché sur son écran d\'activation).', {team: TEAM})}</span><span class="label">${t('Code de transfert')}</span><div class="dev-id">${lic.xfer.code}</div><button type="button" class="btn btn-primary btn-block" data-action="xfer-send">💬 ${t('Envoyer le message de transfert')}</button><button type="button" class="btn btn-block" data-action="xfer-copy">📋 ${t('Copier le message')}</button></div>` : '';
   const msg = t('Bonjour, je souhaite obtenir {app}{price}. Mon code appareil : {dev}', {app: APP, price: PRICE ? ' (' + PRICE + ')' : '', dev: lic.dev});
   $('#lock').innerHTML = `<div class="lock-wrap"><div class="lock-card ${err ? 'shake' : ''}">
     <div class="flex between"><div><div class="brand" style="padding:0 0 4px"><div class="brand-logo">${BRANDMARK}</div>${APP}</div><p class="hint">${t('par')} ${TEAM}</p></div>
       <div class="lang-row">${Object.keys(LANGS).map(k => `<button class="chip ${lang() === k ? 'on' : ''}" data-action="lock-lang" data-id="${k}">${k.toUpperCase()}</button>`).join('')}</div></div>
-    <div>${lic.xfer ? `<h1 class="lock-title">${t('Activer {app} sur ce téléphone', {app: APP})}</h1><p class="sub mt-s">${t('Votre licence a été transférée. Pour réutiliser {app} ici, il faut un nouveau code pour ce téléphone.', {app: APP})}</p>` : ti.started && !ti.active ? `<h1 class="lock-title">${t('Gardez {app}', {app: APP})}</h1><p class="sub mt-s">${t('Votre essai de 48 h est terminé. Vos données sont conservées : activez l\'appli pour les retrouver.')}</p>` : `<h1 class="lock-title">${t('Activer {app}', {app: APP})}</h1><p class="sub mt-s">${t('Une seule fois, sans abonnement. Le code est lié à ce téléphone.')}</p>`}</div>
+    <div>${lic.xfer ? `<h1 class="lock-title">${t('Activer {app} sur ce téléphone', {app: APP})}</h1><p class="sub mt-s">${t('Votre licence a été transférée. Pour réutiliser {app} ici, il faut un nouveau code pour ce téléphone.', {app: APP})}</p>` : ti.started && !ti.active ? `<h1 class="lock-title">${t('Gardez {app}', {app: APP})}</h1><p class="sub mt-s">${t('Votre essai de 72 h est terminé. Vos données sont conservées : activez l\'appli pour les retrouver.')}</p>` : `<h1 class="lock-title">${t('Activer {app}', {app: APP})}</h1><p class="sub mt-s">${t('Une seule fois, sans abonnement. Le code est lié à ce téléphone.')}</p>`}</div>
     ${xfHtml}${trialHtml}
     ${(TLBUY.init({app:"Power Log",vous:true,unitWord:"appareil",unit:5000,dev:function(){return lic.dev},lang:function(){return lang()}}),TLBUY.html())}
     <form data-form="activate" class="stack" autocomplete="off">
@@ -3026,7 +3026,7 @@ fr: [
 ['📆 Profil de la semaine et prévision', `<p>Notez votre solde <b>chaque jour à la même heure</b> (le soir avant de dormir, par exemple) pendant 2 à 3 semaines. L'appli calcule la consommation moyenne de chaque jour de la semaine (12 dernières semaines), avec le coût, l'écart entre le jour le plus bas et le plus haut, et le nombre de relevés.</p><ul><li>Si un jour est toujours spécial chez vous (quelqu'un en plus chaque samedi), sa moyenne habituelle l'inclut (🏷️).</li><li><b>Prévision</b> : le crédit restant est consommé jour par jour selon ce profil et les jours spéciaux prévus. Dès que chaque jour a au moins 2 relevés (5 jours sur 7), les « jours restants » et le conseil de recharge de l'accueil l'utilisent.</li></ul>`],
 ['🧾 Rapport du mois', `<p>Menu <b>🧾 Rapport du mois</b> : kWh achetés et dépensés, prix moyen payé, consommation, jour et jour de la semaine les plus gourmands, appareil le plus gourmand, jours spéciaux, coupures, budget et comparaison avec le mois précédent. Partagez-le sur WhatsApp, copiez le texte ou faites un PDF (« Imprimer / PDF » → « Enregistrer en PDF »).</p>`],
 ['📲 Installer l\'application', installHelp],
-['🔑 Activation et code d\'accès', `<p>Chaque téléphone a son <b>code appareil</b> (ex : PL-7KQ2-M9XA), visible sur l'écran d'activation et dans les Réglages. Envoie-le sur WhatsApp au ${CONTACT_FMT} pour recevoir votre code d'activation, à coller une seule fois. Vous pouvez aussi scanner le QR code du vendeur. Le code ne fonctionne que sur votre téléphone.</p><p><b>Essai gratuit :</b> sur l'écran d'activation, touchez « Commencer l'essai gratuit » pour utiliser {app} pendant 48 h sans code (une seule fois par téléphone). À la fin, l'appli demande un code d'activation ; vos données sont conservées.</p>`.replace('{app}', APP)],
+['🔑 Activation et code d\'accès', `<p>Chaque téléphone a son <b>code appareil</b> (ex : PL-7KQ2-M9XA), visible sur l'écran d'activation et dans les Réglages. Envoie-le sur WhatsApp au ${CONTACT_FMT} pour recevoir votre code d'activation, à coller une seule fois. Vous pouvez aussi scanner le QR code du vendeur. Le code ne fonctionne que sur votre téléphone.</p><p><b>Essai gratuit :</b> sur l'écran d'activation, touchez « Commencer l'essai gratuit » pour utiliser {app} pendant 72 h sans code (une seule fois par téléphone). À la fin, l'appli demande un code d'activation ; vos données sont conservées.</p>`.replace('{app}', APP)],
 ['❓ Questions fréquentes', `<ul><li><b>Les chiffres sont-ils officiels ?</b> La grille par défaut est celle publiée par la CRSE. Les consommations d'appareils sont des estimations ; vos relevés donnent la vérité.</li>
 <li><b>Faut-il Internet ?</b> Non. Une fois installée, l'appli fonctionne hors ligne.</li>
 <li><b>Mon solde a augmenté sans recharge ?</b> Une recharge a été oubliée ou un chiffre mal saisi : vérifiez l'historique.</li>
@@ -3058,7 +3058,7 @@ en: [
 ['📆 Weekly profile and forecast', `<p>Log your balance every day at the same time for 2 to 3 weeks: the app shows the average usage of each day of the week and forecasts your credit day by day. Once each day has at least 2 readings (5 days out of 7), the home screen's days left and top-up advice use it.</p>`],
 ['🧾 Monthly report', `<p>kWh bought, money spent, average price, usage, heaviest days, hungriest appliance, special days, power cuts, budget and comparison with last month. Share on WhatsApp, copy, or save as PDF.</p>`],
 ['📲 Install the app', installHelp],
-['🔑 Activation', `<p>Each phone has a <b>device code</b> (e.g. PL-7KQ2-M9XA). Send it on WhatsApp to ${CONTACT_FMT} to receive your activation code, or scan the seller's QR code.</p><p><b>Free trial:</b> on the activation screen, tap "Start the free trial" to use the app for 48 hours without a code (once per phone). Afterwards an activation code is required; your data is kept.</p>`]
+['🔑 Activation', `<p>Each phone has a <b>device code</b> (e.g. PL-7KQ2-M9XA). Send it on WhatsApp to ${CONTACT_FMT} to receive your activation code, or scan the seller's QR code.</p><p><b>Free trial:</b> on the activation screen, tap "Start the free trial" to use the app for 72 hours without a code (once per phone). Afterwards an activation code is required; your data is kept.</p>`]
 ],
 wo: [
 ['🚀 Tàmbali ci 5 simili', `<ol><li><b>Tànnal sa kontöör</b> ci kaw (📍), def ko tur (Kër, Bitik…).</li>
@@ -3077,7 +3077,7 @@ wo: [
 ['📝 Jaaréer bés bi', `<p>Ci <b>📝 Journal du jour</b>, bindal li soppiku ci bés bi : nit ñu yokku (misaal papa ci kër gi ci weekend), gan, kër gu amul kenn, tàng bu metti, kuraŋ bu dagg. Mën nga bind it jumtukaay yi nga jëfandikoo (ñaata yoon walla ñaata waxtu). Appli bi dina natt li bés yooyu di yokk, te jëfandikoo ko ci prévision bi.</p>`],
 ['📆 Ayu-bés bi', `<p>Bindal sa solde bés bu nekk ci benn waxtu bi, diirub 2 ba 3 ayu-bés. Appli bi dina la won li bés bu nekk ci ayu-bés bi di lekk, te wax la kañ la sa crédit di jeex.</p>`],
 ['📲 Installer appli bi', installHelp],
-['🔑 Activation', `<p>Telefon bu nekk am na <b>code appareil</b> (misaal PL-7KQ2-M9XA). Yónneel ko ci WhatsApp ci ${CONTACT_FMT} ngir jot sa code d'activation.</p><p><b>Essai gratuit :</b> ci écran d'activation bi, bësal « Tàmbali essai gratuit bi » ngir jëfandikoo appli bi 48 waxtu te amul code (benn yoon rekk ci telefon bu nekk). Su jeexee, dinañu la laaj code d'activation ; say done dañuy des.</p>`],
+['🔑 Activation', `<p>Telefon bu nekk am na <b>code appareil</b> (misaal PL-7KQ2-M9XA). Yónneel ko ci WhatsApp ci ${CONTACT_FMT} ngir jot sa code d'activation.</p><p><b>Essai gratuit :</b> ci écran d'activation bi, bësal « Tàmbali essai gratuit bi » ngir jëfandikoo appli bi 72 waxtu te amul code (benn yoon rekk ci telefon bu nekk). Su jeexee, dinañu la laaj code d'activation ; say done dañuy des.</p>`],
 ['ℹ️ Guide bu mat sëkk', `<p>Guide bu mat sëkk bi ci français ak ci anglais la nekk : soppil làkk wi ci Réglages ngir jàng ko.</p>`]
 ]
 };
@@ -3278,12 +3278,12 @@ const I18N = {
 "Qui consomme quoi ?": "What uses what?",
 "Le coût de chaque appareil, par jour et par mois": "Each appliance's cost, per day and per month",
 "Quand recharger, et combien": "When to top up, and how much",
-"Essayer gratuitement 48 h": "Try free for 48 h",
+"Essayer gratuitement 72 h": "Try free for 72 h",
 "Puis 5 000 F, une seule fois": "Then 5,000 F, one time",
 "J’ai déjà un code": "I already have a code",
 "Gardez {app}": "Keep {app}",
 "Activer {app}": "Activate {app}",
-"Votre essai de 48 h est terminé. Vos données sont conservées : activez l'appli pour les retrouver.": "Your 48-hour trial is over. Your data is kept: activate the app to get it back.",
+"Votre essai de 72 h est terminé. Vos données sont conservées : activez l'appli pour les retrouver.": "Your 72-hour trial is over. Your data is kept: activate the app to get it back.",
 "Une seule fois, sans abonnement. Le code est lié à ce téléphone.": "One-time, no subscription. The code is tied to this phone.",
 "Code de ce téléphone": "This phone's code",
 "QR code": "QR code",
@@ -3341,11 +3341,11 @@ const I18N = {
 "Essai gratuit : il reste <b>{d}</b>.": "Free trial: <b>{d}</b> left.",
 "Essai gratuit en cours : il reste <b>{d}</b>.": "Free trial running: <b>{d}</b> left.",
 "← Continuer l'essai gratuit": "← Continue the free trial",
-"Votre essai gratuit de 48 h est terminé. Vos données sont conservées : activez {app} pour les retrouver.": "Your 24-hour free trial has ended. Your data is kept: activate {app} to get it back.",
-"Essayez gratuitement pendant 48 h": "Try it free for 48 hours",
+"Votre essai gratuit de 72 h est terminé. Vos données sont conservées : activez {app} pour les retrouver.": "Your 24-hour free trial has ended. Your data is kept: activate {app} to get it back.",
+"Essayez gratuitement pendant 72 h": "Try it free for 72 hours",
 "Accès complet, sans paiement ni engagement. Ensuite, un code d'activation sera demandé ; vos données seront conservées.": "Full access, no payment, no commitment. After that, an activation code is required; your data is kept.",
 "Commencer l'essai gratuit": "Start the free trial",
-"Essai gratuit activé : 48 h pour tout découvrir !": "Free trial started: 48 hours to explore everything!",
+"Essai gratuit activé : 72 h pour tout découvrir !": "Free trial started: 72 hours to explore everything!",
 "Essai gratuit": "Free trial",
 "Temps restant": "Time left",
 "Activer maintenant": "Activate now",
@@ -4032,11 +4032,11 @@ const I18N = {
 "Essai gratuit : il reste <b>{d}</b>.": "Essai gratuit : <b>{d}</b> moo des.",
 "Essai gratuit en cours : il reste <b>{d}</b>.": "Essai gratuit bi ngi dox : <b>{d}</b> moo des.",
 "← Continuer l'essai gratuit": "← Wéyal essai gratuit bi",
-"Votre essai gratuit de 48 h est terminé. Vos données sont conservées : activez {app} pour les retrouver.": "Sa essai gratuit bu 48 waxtu jeex na. Say done dañuy des : dooxal {app} ngir gis leen ci kanam.",
-"Essayez gratuitement pendant 48 h": "Jéemal ko 48 waxtu, te doo fey dara",
+"Votre essai gratuit de 72 h est terminé. Vos données sont conservées : activez {app} pour les retrouver.": "Sa essai gratuit bu 72 waxtu jeex na. Say done dañuy des : dooxal {app} ngir gis leen ci kanam.",
+"Essayez gratuitement pendant 72 h": "Jéemal ko 72 waxtu, te doo fey dara",
 "Accès complet, sans paiement ni engagement. Ensuite, un code d'activation sera demandé ; vos données seront conservées.": "Mën ngaa jëfandikoo lépp te doo fey dara. Su jeexee, dinañu la laaj code d'activation ; say done dañuy des.",
 "Commencer l'essai gratuit": "Tàmbali essai gratuit bi",
-"Essai gratuit activé : 48 h pour tout découvrir !": "Essai gratuit bi tàmbali na : 48 waxtu ngir xam lépp !",
+"Essai gratuit activé : 72 h pour tout découvrir !": "Essai gratuit bi tàmbali na : 72 waxtu ngir xam lépp !",
 "Essai gratuit": "Essai gratuit",
 "Temps restant": "Waxtu wi des",
 "Activer maintenant": "Dooxal ko léegi",
