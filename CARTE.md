@@ -22,6 +22,7 @@ Site : https://thousandlabs.github.io/Power-Log/ — Dépôt : https://github.co
 | Tous les clics | `const actions` |
 | Mode hors ligne, version du cache | `sw.js` › `CACHE` |
 | Brochure | `outils/brochure/brochure.html` (captures à côté), imprimée en PDF A4 vers `Power-Log-presentation.pdf` |
+| Site de secours : adresses, clés reprises, transfert | `secours.js` › `CLES`, `LIC`, `TLSEC` ; page d'arrivée `secours.html` |
 
 ## À chaque changement visible
 
@@ -40,3 +41,5 @@ Site : https://thousandlabs.github.io/Power-Log/ — Dépôt : https://github.co
 ## Mise en ligne
 
 GitHub Pages, branche principale, sans compilation. Auteur des enregistrements : Thousand Labs.
+
+Copie de secours : https://thousandlabs.pages.dev/Power-Log/ (Cloudflare), refaite toute seule quelques minutes après chaque envoi sur `main` par le programme « miroir » du compte Cloudflare.

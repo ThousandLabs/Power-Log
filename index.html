@@ -336,7 +336,7 @@ body.locked .app,body.locked .bottomnav{display:none}
 </style>
 
 <style>/* Icônes au trait (remplacent les emojis à l'affichage) */.eic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-right:.4em;flex:none}.eic.solo{margin:0;width:1.2em;height:1.2em;vertical-align:middle}.eic-ok{color:#16a34a}.eic-ko{color:#dc2626}.eic-wa{color:#c98500}.eic-fire{color:#e8590c}.eic-wave{color:#1ba6e8}.eic-om{color:#ff7900}</style>
-<script>
+<script src="secours.js"></script><script>
 /* =====================================================================
    Icônes : les emojis de l'interface sont remplacés à l'affichage par des
    icônes vectorielles au trait (même module que ScoreUp). Les emojis non
@@ -2488,6 +2488,7 @@ views.reglages = () => {
     </form></div>`;
   h += `<div class="grid g2 mt">
   <div class="card"><h2>🕵️ ${t('Compteur')}</h2><form class="stack mt" data-form="pulse">${field(t('Constante du voyant (imp/kWh)'), numInp('pulse', s.pulse), t('Inscrite sur le compteur, ex : « 1600 imp/kWh ». Sert au mode détective.'))}${field(t('Ma journée se termine à'), sel('dayEnd', [...Array(13)].map((_, h) => [h, h ? t('{h} h du matin', {h}) : t('minuit (par défaut)')]), num(s.dayEnd)), t('Vous vous couchez tard ? Avec 5 h, ce que vous consommez entre minuit et 5 h compte pour la veille (graphiques, profil de la semaine, journal).'))}<button class="btn">${t('Enregistrer')}</button></form></div>
+  <div class="card"><h2>${t('Site de secours')}</h2>${window.TLSEC ? TLSEC.html({p: 'sub mt-s', b: 'btn btn-sm mt', t}) : ''}</div>
   <div class="card"><h2>💾 ${t('Sauvegarde')}</h2><p class="sub mt-s">${s.lastBackup ? t('Dernière sauvegarde : {d}', {d: new Date(s.lastBackup).toLocaleDateString(LOCALE())}) : t('Aucune sauvegarde pour l\'instant.')}</p>
     <div class="flex wrap mt"><button class="btn btn-primary" data-action="export">⬇️ ${t('Exporter mes données')}</button><label class="btn" style="cursor:pointer">⬆️ ${t('Importer')}<input type="file" accept=".json,application/json" data-live="import" hidden></label></div>
     <p class="hint mt">${t('Le fichier contient tout : compteurs, appareils, recharges, relevés, grilles. Envoyez-le-vous sur WhatsApp ou par e-mail pour le garder en sécurité.')}</p>
@@ -3051,6 +3052,7 @@ fr: [
 <li><b>Mon solde a augmenté sans recharge ?</b> Une recharge a été oubliée ou un chiffre mal saisi : vérifiez l'historique.</li>
 <li><b>Plusieurs petites recharges, c'est moins cher ?</b> Non : c'est le total acheté dans le mois qui décide du prix. Par contre, le moment (avant ou après le 1er) compte beaucoup.</li></ul>`],
 ['Où trouver les outils ?', `<p>La barre du bas contient l'essentiel : <b>Accueil</b>, <b>Recharges</b>, le bouton <b>+</b> pour noter un solde ou une recharge, et <b>Appareils</b>. Tous les autres outils (calculateur, détective, chasse à la veille, rapport du mois…) sont dans <b>Plus</b>, rangés par thème avec une courte description.</p>`],
+['Site de secours', `<p>Si le site principal a un problème, l’appli déjà installée continue de s’ouvrir. Pour changer d’adresse, ouvrez Plus › Réglages, puis « Site de secours » : vos données et votre licence vous suivent, sans nouveau code. Ensuite, chaque site garde ses propres données. Gardez l’adresse de secours de côté, elle sert aussi si l’appli ne s’ouvre plus : thousandlabs.pages.dev/Power-Log</p>`]
 ],
 en: [
 ['🚀 Get started in 5 minutes', `<ol><li><b>Pick your meter</b> at the top (📍) and name your place (Home, Shop…). The default tariff is "Domestic low power", used by most homes.</li>
@@ -3080,6 +3082,7 @@ en: [
 ['📲 Install the app', installHelp],
 ['🔑 Activation', `<p>Each phone has a <b>device code</b> (e.g. PL-7KQ2-M9XA). Send it on WhatsApp to ${CONTACT_FMT} to receive your activation code, or scan the seller's QR code.</p><p><b>Free trial:</b> on the activation screen, tap "Start the free trial" to use the app for 72 hours without a code (once per phone). Afterwards an activation code is required; your data is kept.</p>`],
 ['Where are the tools?', `<p>The bottom bar holds the essentials: <b>Home</b>, <b>Top-ups</b>, the <b>+</b> button to note a balance or a top-up, and <b>Appliances</b>. All other tools (calculator, detective, standby hunt, monthly report…) are under <b>More</b>, grouped by theme with a short description.</p>`],
+['Backup site', `<p>If the main site has a problem, the installed app still opens. To switch address, open More › Settings, then “Backup site”: your data and licence come with you, with no new code. After that, each site keeps its own data. Keep the backup address somewhere safe, it also helps if the app no longer opens: thousandlabs.pages.dev/Power-Log</p>`]
 ],
 wo: [
 ['🚀 Tàmbali ci 5 simili', `<ol><li><b>Tànnal sa kontöör</b> ci kaw (📍), def ko tur (Kër, Bitik…).</li>
@@ -3165,6 +3168,13 @@ wo: [
    ========================================================================= */
 const I18N = {
 "en": {
+"Site de secours": "Backup site",
+"Si le site principal a un problème, continuez sur une copie de l’appli hébergée ailleurs.": "If the main site has a problem, continue on a copy of the app hosted elsewhere.",
+"Vous utilisez le site de secours. Vous pouvez revenir au site principal quand vous voulez.": "You are using the backup site. You can go back to the main site whenever you like.",
+"Vos données et votre licence vous suivent, sans nouveau code. Ensuite, chaque site garde ses propres données.": "Your data and licence come with you, with no new code. After that, each site keeps its own data.",
+"Continuer sur le site de secours": "Continue on the backup site",
+"Revenir au site principal": "Go back to the main site",
+"Copier l’adresse": "Copy the address",
 "Mon suivi": "My tracking",
 "Votre solde et vos jours restants": "Your balance and remaining days",
 "Vos recharges et vos relevés de solde": "Your top-ups and balance readings",
