@@ -23,6 +23,7 @@ Site : https://thousandlabs.github.io/Power-Log/ — Dépôt : https://github.co
 | Mode hors ligne, version du cache | `sw.js` › `CACHE` |
 | Brochure | `outils/brochure/brochure.html` (captures à côté), imprimée en PDF A4 vers `Power-Log-presentation.pdf` |
 | Site de secours : adresses, clés reprises, transfert | `secours.js` › `CLES`, `LIC`, `TLSEC` ; page d'arrivée `secours.html` |
+| Licence en ligne (réactivation par le code, un appareil à la fois, serveur Cloudflare `licences`) | `tl-licence.js` (identique dans les 5 applis web) ; branchement : `index.html` › `tlChk`, `TLC.sync`, `TLC.revoke` |
 
 ## À chaque changement visible
 
@@ -32,6 +33,7 @@ Site : https://thousandlabs.github.io/Power-Log/ — Dépôt : https://github.co
 4. Brochure : la refaire si une grande fonction ou un prix change.
 
 ## Pièges connus
+- Licence en ligne : ne jamais changer le préfixe `TL-LIC/v1|` ni les noms d'appli (`scoreup`, `grandline`, `budget`, `nexus`, `power`) dans `tl-licence.js` : les licences déjà enregistrées seraient perdues. Le serveur ne reçoit qu'une empreinte du code et l'identifiant aléatoire de l'appareil.
 
 - Ne jamais renommer les clés de stockage : les utilisateurs perdraient leurs données et leur licence.
 - Les emojis restants dans le code sont remplacés à l'affichage par des icônes au trait : ne pas en ajouter de nouveaux.

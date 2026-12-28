@@ -336,6 +336,7 @@ body.locked .app,body.locked .bottomnav{display:none}
 </style>
 
 <style>/* Icônes au trait (remplacent les emojis à l'affichage) */.eic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-right:.4em;flex:none}.eic.solo{margin:0;width:1.2em;height:1.2em;vertical-align:middle}.eic-ok{color:#16a34a}.eic-ko{color:#dc2626}.eic-wa{color:#c98500}.eic-fire{color:#e8590c}.eic-wave{color:#1ba6e8}.eic-om{color:#ff7900}</style>
+<script src="tl-licence.js"></script>
 <script src="secours.js"></script><script>
 /* =====================================================================
    Icônes : les emojis de l'interface sont remplacés à l'affichage par des
@@ -1136,6 +1137,8 @@ async function checkSig(sig) {
     return await crypto.subtle.verify({name: 'ECDSA', hash: 'SHA-256'}, k, unb64u(c), new TextEncoder().encode(getLic().dev));
   } catch (e) { return false; }
 }
+/* Licence en ligne (tl-licence.js) : ressaisir son code suffit pour retrouver sa licence. */
+const tlChk = c => window.TLC ? TLC.ok('power', c, checkSig, () => getLic().dev, d => { const l = getLic(); l.dev = d; try { localStorage.setItem(LIC_KEY, JSON.stringify(l)); } catch (e) {} }) : checkSig(c);
 function storeSig(c) { const lic = getLic(); lic.sig = c; lic.at = Date.now(); delete lic.xfer; try { localStorage.setItem(LIC_KEY, JSON.stringify(lic)); } catch (e) {} LIC_OK = true; }
 function unlockApp() { document.body.classList.remove('locked'); $('#lock').innerHTML = ''; buildNav(); render(); toast(t('{app} est activé. Bienvenue !', {app: APP})); }
 
@@ -2723,7 +2726,7 @@ const actions = {
     openModal(t('Scanner le code'), `<p class="sub" style="text-align:center">${t('Visez le QR code affiché par le vendeur.')}</p><div class="scanbox"><video id="scanV"></video><i></i></div><p id="scanS" class="sub" style="text-align:center">${t('Ouverture de la caméra…')}</p>`);
     let busy = false;
     startScan($('#scanV'), $('#scanS'), async txt => {
-      if (busy) return; busy = true; const c = sigOf(txt), ok = await checkSig(c); busy = false;
+      if (busy) return; busy = true; const c = sigOf(txt), ok = await tlChk(c); busy = false;
       if (ok) { storeSig(c); closeModal(); unlockApp(); }
       else { const st = $('#scanS'); if (st) st.textContent = '❌ ' + t('Ce code ne correspond pas à cet appareil'); }
     });
@@ -2838,7 +2841,7 @@ const forms = {
     if (!LIC_OK || !lic.sig) return;
     const nid = String(f.nid || '').trim().slice(0, 40);
     const code = await TLX.code('power', lic.dev, lic.sig);
-    lic.xfer = {code, sig: lic.sig, nid, at: Date.now()}; delete lic.sig;
+    lic.xfer = {code, sig: lic.sig, nid, at: Date.now()}; try { TLC.revoke('power', lic.sig); } catch (e) {} delete lic.sig;
     try { localStorage.setItem(LIC_KEY, JSON.stringify(lic)); } catch (e) { return toast(t('Transfert impossible : le stockage du navigateur est bloqué.'), 'err'); }
     LIC_OK = false; clearInterval(trialTimer); closeModal(); renderLock(); window.scrollTo(0, 0);
   },
@@ -2847,7 +2850,7 @@ const forms = {
     if (!c) return renderLock(t("Collez votre code d'activation."));
     const xl = getLic().xfer; if (xl && xl.sig === c) return renderLock(t('Ce code a été transféré vers un autre téléphone : il ne fonctionne plus ici. Demandez un code pour ce téléphone à {team}.', {team: TEAM}));
     if (!(window.crypto && crypto.subtle)) return renderLock(t("Ouvrez l'application depuis son lien https pour l'activer."));
-    if (await checkSig(c)) { storeSig(c); unlockApp(); }
+    if (await tlChk(c)) { storeSig(c); unlockApp(); }
     else renderLock(t('Code incorrect. Copiez-le en entier : il doit correspondre à ce code appareil.'));
   },
   noop() {},
@@ -3046,7 +3049,7 @@ fr: [
 ['📆 Profil de la semaine et prévision', `<p>Notez votre solde <b>chaque jour à la même heure</b> (le soir avant de dormir, par exemple) pendant 2 à 3 semaines. L'appli calcule la consommation moyenne de chaque jour de la semaine (12 dernières semaines), avec le coût, l'écart entre le jour le plus bas et le plus haut, et le nombre de relevés.</p><ul><li>Si un jour est toujours spécial chez vous (quelqu'un en plus chaque samedi), sa moyenne habituelle l'inclut (🏷️).</li><li><b>Prévision</b> : le crédit restant est consommé jour par jour selon ce profil et les jours spéciaux prévus. Dès que chaque jour a au moins 2 relevés (5 jours sur 7), les « jours restants » et le conseil de recharge de l'accueil l'utilisent.</li></ul>`],
 ['🧾 Rapport du mois', `<p>Menu <b>🧾 Rapport du mois</b> : kWh achetés et dépensés, prix moyen payé, consommation, jour et jour de la semaine les plus gourmands, appareil le plus gourmand, jours spéciaux, coupures, budget et comparaison avec le mois précédent. Partagez-le sur WhatsApp, copiez le texte ou faites un PDF (« Imprimer / PDF » → « Enregistrer en PDF »).</p>`],
 ['📲 Installer l\'application', installHelp],
-['🔑 Activation et code d\'accès', `<p>Chaque téléphone a son <b>code appareil</b> (ex : PL-7KQ2-M9XA), visible sur l'écran d'activation et dans les Réglages. Envoie-le sur WhatsApp au ${CONTACT_FMT} pour recevoir votre code d'activation, à coller une seule fois. Vous pouvez aussi scanner le QR code du vendeur. Le code ne fonctionne que sur votre téléphone.</p><p><b>Essai gratuit :</b> sur l'écran d'activation, touchez « Commencer l'essai gratuit » pour utiliser {app} pendant 72 h sans code (une seule fois par téléphone). À la fin, l'appli demande un code d'activation ; vos données sont conservées.</p>`.replace('{app}', APP)],
+['🔑 Activation et code d\'accès', `<p>Chaque téléphone a son <b>code appareil</b> (ex : PL-7KQ2-M9XA), visible sur l'écran d'activation et dans les Réglages. Envoie-le sur WhatsApp au ${CONTACT_FMT} pour recevoir votre code d'activation, à coller une seule fois. Vous pouvez aussi scanner le QR code du vendeur. Le code ne fonctionne que sur votre téléphone.</p><p><b>Navigateur vidé ou nouveau téléphone :</b> saisissez simplement le même code d'activation, l'appli le réactive toute seule (3 fois par mois au plus) et l'ancien téléphone se verrouille. Aucune donnée personnelle n'est envoyée, seulement une empreinte du code.</p><p><b>Essai gratuit :</b> sur l'écran d'activation, touchez « Commencer l'essai gratuit » pour utiliser {app} pendant 72 h sans code (une seule fois par téléphone). À la fin, l'appli demande un code d'activation ; vos données sont conservées.</p>`.replace('{app}', APP)],
 ['❓ Questions fréquentes', `<ul><li><b>Les chiffres sont-ils officiels ?</b> La grille par défaut est celle publiée par la CRSE. Les consommations d'appareils sont des estimations ; vos relevés donnent la vérité.</li>
 <li><b>Faut-il Internet ?</b> Non. Une fois installée, l'appli fonctionne hors ligne.</li>
 <li><b>Mon solde a augmenté sans recharge ?</b> Une recharge a été oubliée ou un chiffre mal saisi : vérifiez l'historique.</li>
@@ -3080,7 +3083,7 @@ en: [
 ['📆 Weekly profile and forecast', `<p>Log your balance every day at the same time for 2 to 3 weeks: the app shows the average usage of each day of the week and forecasts your credit day by day. Once each day has at least 2 readings (5 days out of 7), the home screen's days left and top-up advice use it.</p>`],
 ['🧾 Monthly report', `<p>kWh bought, money spent, average price, usage, heaviest days, hungriest appliance, special days, power cuts, budget and comparison with last month. Share on WhatsApp, copy, or save as PDF.</p>`],
 ['📲 Install the app', installHelp],
-['🔑 Activation', `<p>Each phone has a <b>device code</b> (e.g. PL-7KQ2-M9XA). Send it on WhatsApp to ${CONTACT_FMT} to receive your activation code, or scan the seller's QR code.</p><p><b>Free trial:</b> on the activation screen, tap "Start the free trial" to use the app for 72 hours without a code (once per phone). Afterwards an activation code is required; your data is kept.</p>`],
+['🔑 Activation', `<p>Each phone has a <b>device code</b> (e.g. PL-7KQ2-M9XA). Send it on WhatsApp to ${CONTACT_FMT} to receive your activation code, or scan the seller's QR code. Cleared the browser or new phone? Just enter the same activation code: the app reactivates it by itself (up to 3 times a month) and the old phone locks. No personal data is sent, only a fingerprint of the code.</p><p><b>Free trial:</b> on the activation screen, tap "Start the free trial" to use the app for 72 hours without a code (once per phone). Afterwards an activation code is required; your data is kept.</p>`],
 ['Where are the tools?', `<p>The bottom bar holds the essentials: <b>Home</b>, <b>Top-ups</b>, the <b>+</b> button to note a balance or a top-up, and <b>Appliances</b>. All other tools (calculator, detective, standby hunt, monthly report…) are under <b>More</b>, grouped by theme with a short description.</p>`],
 ['Backup site', `<p>If the main site has a problem, the installed app still opens. To switch address, open More › Settings, then “Backup site”: your data and licence come with you, with no new code. After that, each site keeps its own data. Keep the backup address somewhere safe, it also helps if the app no longer opens: thousandlabs.pages.dev/Power-Log</p>`]
 ],
@@ -4691,6 +4694,7 @@ const I18N = {
   applyTheme();
   const l = getLic();
   if (l.sig) LIC_OK = await checkSig(l.sig);
+  if (LIC_OK) try { TLC.sync('power', l.sig, l.dev, () => { const x = getLic(); delete x.sig; try { localStorage.setItem(LIC_KEY, JSON.stringify(x)); } catch (e) {} location.reload(); }); } catch (e) {}
   if (!LIC_OK) tlHeal(true);
   if (!LIC_OK && !trialInfo().active) { renderLock(); return; }
   if (!LIC_OK) { enterTrial(false); return; }
